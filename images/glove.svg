@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 104">
+  <defs>
+    <radialGradient id="red" cx=".33" cy=".23" r=".78">
+      <stop stop-color="#ff8470"/><stop offset=".32" stop-color="#ff392b"/>
+      <stop offset=".7" stop-color="#df1021"/><stop offset="1" stop-color="#8b001a"/>
+    </radialGradient>
+    <linearGradient id="leather">
+      <stop stop-color="#a11120"/><stop offset=".35" stop-color="#f02326"/>
+      <stop offset="1" stop-color="#85041d"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#240b14" stroke-width="3.7" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="url(#leather)" d="M17 64L62 62 66 93Q43 104 18 97Z"/>
+    <path fill="#ffe7bf" d="M18 80Q41 83 64 75L65 90Q41 98 18 93Z" stroke-width="3"/>
+    <path fill="url(#red)" d="M13 68C5 55 2 32 9 17C16 3 45 0 60 9Q74 16 71 40C84 35 89 51 78 65Q67 78 32 76Q17 76 13 68Z"/>
+    <path fill="url(#red)" d="M51 74Q74 72 81 55C90 31 68 33 64 46L57 57Q53 62 49 61"/>
+    <path d="M16 62Q24 69 40 67M21 76Q36 79 57 74M64 44Q57 40 53 47" stroke-width="2.5" fill="none"/>
+  </g>
+  <path d="M15 31Q13 14 34 12Q39 13 34 17Q23 19 20 31Q16 36 15 31M41 13Q41 9 49 13Q52 16 49 17Q41 17 41 13M68 49Q73 38 78 44Q78 46 72 50Q68 53 68 49" fill="#ffc1a3"/>
+  <path d="M35 87l7-4-2 4h5l-8 5 2-4z" fill="#310e22"/>
+</svg>

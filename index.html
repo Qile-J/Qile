@@ -10,19 +10,19 @@
 <meta property="og:url" content="https://qile-j.github.io/Qile/">
 <meta property="og:title" content="Qile Jiang — Applied Math &amp; SciML">
 <meta property="og:description" content="PhD candidate at Brown University. Scientific machine learning, multi-agent LLM systems, and neural operators.">
-<meta property="og:image" content="https://qile-j.github.io/Qile/images/HEADSHOT.jpg">
+<meta property="og:image" content="https://qile-j.github.io/Qile/images/qile-jiang.jpg">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@qileHQ">
 <meta name="twitter:title" content="Qile Jiang — Applied Math &amp; SciML">
 <meta name="twitter:description" content="PhD candidate at Brown University. Scientific machine learning, multi-agent LLM systems, and neural operators.">
-<meta name="twitter:image" content="https://qile-j.github.io/Qile/images/HEADSHOT.jpg">
+<meta name="twitter:image" content="https://qile-j.github.io/Qile/images/qile-jiang.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Qile Jiang",
   "url": "https://qile-j.github.io/Qile/",
-  "image": "https://qile-j.github.io/Qile/images/HEADSHOT.jpg",
+  "image": "https://qile-j.github.io/Qile/images/qile-jiang.jpg",
   "jobTitle": "PhD Candidate in Applied Mathematics",
   "worksFor": {"@type": "Organization", "name": "Brown University", "department": "Division of Applied Mathematics"},
   "alumniOf": {"@type": "Organization", "name": "Brown University"},
@@ -37,185 +37,288 @@
   ]
 }
 </script>
+<meta name="theme-color" content="#ffda62">
+<link rel="icon" href="images/glove.svg" type="image/svg+xml">
+<script src="site.js" defer></script>
+<script src="news.js" defer></script>
+<script src="punch.js" defer></script>
+<link rel="preload" as="font" href="fonts/nunito.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow" viewBox="0 0 24 24">
+    <path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+    <rect x="2" y="4.5" width="20" height="15" rx="3"/>
+    <path d="m3 6 9 7 9-7"/>
+  </symbol>
+  <symbol id="scholar" viewBox="0 0 24 24">
+    <path d="M0 9.5 12 0l12 9.5-4.3 3.4a8.2 8.2 0 0 0-15.4 0z"/>
+    <circle cx="12" cy="16.1" r="6.8"/>
+  </symbol>
+  <symbol id="github" viewBox="0 0 24 24">
+    <path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.38-3.91-1.38-.53-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.72 1.27 3.39.97.1-.75.4-1.27.74-1.56-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.31 1.19-3.12-.12-.29-.51-1.47.11-3.07 0 0 .98-.31 3.2 1.19a11.18 11.18 0 0 1 5.8 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.07a4.52 4.52 0 0 1 1.19 3.12c0 4.46-2.72 5.43-5.3 5.72.42.36.79 1.06.79 2.14v3.21c0 .31.2.67.79.56A11.6 11.6 0 0 0 12 .7Z"/>
+  </symbol>
+  <symbol id="linkedin" viewBox="0 0 24 24">
+    <path fill-rule="evenodd" d="M3 1h18q2 0 2 2v18q0 2-2 2H3q-2 0-2-2V3q0-2 2-2ZM4.4 9.2h3.3v10.5H4.4zm1.65-5.3a1.92 1.92 0 1 0 0 3.84 1.92 1.92 0 0 0 0-3.84Zm3.8 5.3h3.15v1.44h.05c.44-.83 1.51-1.71 3.11-1.71 3.33 0 3.95 2.19 3.95 5.04v5.73h-3.28v-5.08c0-1.21-.02-2.77-1.7-2.77-1.71 0-1.98 1.32-1.98 2.68v5.17h-3.3Z"/>
+  </symbol>
+  <symbol id="x" viewBox="0 0 24 24">
+    <path d="M18.9 2H22l-7.35 8.4L23.3 22h-6.78l-5.32-6.94L5.12 22H2l7.75-8.86L1.44 2h6.95l4.81 6.37L18.9 2Zm-1.1 18h1.8L7.4 3.9H5.46Z"/>
+  </symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
-  <a class="brand" href="#">Qile Jiang</a>
-  <nav>
-    <a href="#news">News</a>
-    <a href="#publications">Publications</a>
-    <a href="#talks">Talks</a>
-    <a href="#education">Education</a>
-    <a href="#experience">Experience</a>
-    <a href="#connect">Connect</a>
-  </nav>
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Qile Jiang, home">QJ</a>
+    <div class="quick">
+      <a href="#news">News</a>
+      <a href="#publications">Publications</a>
+    </div>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="navigation" aria-label="Open menu" hidden>
+      <span>Menu</span><svg viewBox="0 0 34 24" aria-hidden="true"><path d="M1 8h32M1 16h32" stroke="currentColor" stroke-width="1.5"/></svg>
+    </button>
+    <nav id="navigation" aria-label="Main">
+      <a href="#news">News</a>
+      <a href="#publications">Publications</a>
+      <a href="#talks">Talks</a>
+      <a href="#education">Education</a>
+      <a href="#experience">Experience</a>
+      <a href="#writing">Writing</a>
+      <a href="#connect">Connect</a>
+    </nav>
+  </div>
 </header>
 
-<main>
-
-  <section class="intro">
-    <img class="portrait" src="images/HEADSHOT.jpg" alt="Qile Jiang" width="144" height="144">
-    <div>
-      <h1>Qile Jiang</h1>
-      <p class="role">PhD Candidate in Applied Mathematics, Brown University</p>
-      <p>I work on scientific machine learning and AI for science: collaborative multi-agent LLM systems that automate scientific discovery, evolutionary search with LLM agents, and neural operators for physical systems.</p>
-      <p class="links">
-        <a href="mailto:qile_jiang@brown.edu">qile_jiang@brown.edu</a>
-        <a href="https://scholar.google.com/citations?user=zd8AXxQAAAAJ&amp;hl=en">Google Scholar</a>
-        <a href="https://github.com/Qile-J">GitHub</a>
-        <a href="https://www.linkedin.com/in/qile-jiang-42390621a/">LinkedIn</a>
-        <a href="https://x.com/qileHQ">X</a>
-      </p>
+<main id="main">
+  <section class="intro" aria-labelledby="name">
+    <div class="wrap">
+      <div class="field">
+        <div class="portrait"><img src="images/qile-jiang.jpg" alt="Qile Jiang" width="2304" height="1728" fetchpriority="high"></div>
+      </div>
+      <button class="palette" hidden title="Change colors" aria-label="Change colors">
+        <svg viewBox="0 0 52 32" aria-hidden="true">
+          <circle cx="14" cy="16" r="12" fill="#ffda62"/>
+          <circle cx="26" cy="16" r="12" fill="#96b9fd"/>
+          <circle cx="38" cy="16" r="12" fill="#ff8b76"/>
+        </svg>
+      </button>
+      <a class="scroll" href="#news" aria-label="Scroll to news"><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <div class="bio">
+        <h1 id="name">Qile Jiang</h1>
+        <p class="role">PhD Candidate in Applied Mathematics,<br>
+          <a href="https://appliedmath.brown.edu/people/qile-jiang">Brown University</a>
+        </p>
+        <p>I work on scientific machine learning and AI for science: collaborative multi-agent LLM systems that automate scientific discovery, evolutionary search with LLM agents, and neural operators for physical systems.</p>
+        <p class="links">
+          <a href="mailto:qile_jiang@brown.edu" title="qile_jiang@brown.edu"><svg aria-hidden="true"><use href="#mail"/></svg>qile_jiang@brown.edu</a>
+          <a href="https://scholar.google.com/citations?user=zd8AXxQAAAAJ&amp;hl=en" title="Google Scholar"><svg aria-hidden="true"><use href="#scholar"/></svg><span class="sr-only">Google Scholar</span></a>
+          <a href="https://github.com/Qile-J" title="GitHub"><svg aria-hidden="true"><use href="#github"/></svg><span class="sr-only">GitHub</span></a>
+          <a href="https://www.linkedin.com/in/qile-jiang-42390621a/" title="LinkedIn"><svg aria-hidden="true"><use href="#linkedin"/></svg><span class="sr-only">LinkedIn</span></a>
+          <a href="https://x.com/qileHQ" title="X"><svg aria-hidden="true"><use href="#x"/></svg><span class="sr-only">X</span></a>
+        </p>
+      </div>
     </div>
   </section>
 
-  <section id="news">
-    <h2>News</h2>
-    <ul class="news">
-      <li><span>Dec 2026</span> New preprint: <a href="https://arxiv.org/abs/2612.22806">Operator Language Model: A World Model of PDEs with the Precision of Numerical Solvers</a>.</li>
-      <li><span>Jan 2027</span> Short oral at CHR 2027, Manchester, on graph analysis of 4,898 American catalog-house plans, 1907–1960.</li>
-      <li><span>Nov 2026</span> New preprint: <a href="https://arxiv.org/abs/2611.08483">SwarmEvolve: Latent Agent Swarms for Evolutionary Discovery and Optimization</a>.</li>
-      <li><span>Nov 2026</span> Talk at SIAM MDS26, Salt Lake City: AgenticSciML, in the minisymposium Agentic AI for Scientific Discovery and Computing.</li>
-      <li><span>2026</span> AgenticSciML published in <i>npj Artificial Intelligence</i>; Complex Valued DeepONet published in the <i>Journal of Computational Physics</i>.</li>
-      <li><span>May 2026</span> Passed PhD qualifying examinations.</li>
-    </ul>
+  <section id="news" aria-labelledby="news-title">
+    <h2 id="news-title">News</h2>
+    <canvas class="sculpture" width="900" height="900" tabindex="0" aria-label="Rotating mathematical sculpture. Drag or use the arrow keys to turn. Press Space to pause or resume." role="img" hidden></canvas>
+    <div class="news-controls" hidden>
+      <button aria-label="Previous news"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <span></span>
+      <button aria-label="Next news"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+    <div class="content">
+      <ul class="news" aria-live="polite">
+        <li><span>Dec 2026</span> New preprint: <a href="https://arxiv.org/abs/2612.22806">Operator Language Model: A World Model of PDEs with the Precision of Numerical Solvers</a>.</li>
+        <li><span>Jan 2027</span> Short oral at CHR 2027, Manchester, on graph analysis of 4,898 American catalog-house plans, 1907–1960.</li>
+        <li><span>Nov 2026</span> New preprint: <a href="https://arxiv.org/abs/2611.08483">SwarmEvolve: Latent Agent Swarms for Evolutionary Discovery and Optimization</a>.</li>
+        <li><span>Nov 2026</span> Talk at SIAM MDS26, Salt Lake City: AgenticSciML, in the minisymposium Agentic AI for Scientific Discovery and Computing.</li>
+        <li><span>2026</span> AgenticSciML published in <i>npj Artificial Intelligence</i>; Complex Valued DeepONet published in the <i>Journal of Computational Physics</i>.</li>
+        <li><span>May 2026</span> Passed PhD qualifying examinations.</li>
+      </ul>
+    </div>
   </section>
 
-  <section id="publications">
-    <h2>Publications</h2>
-    <p class="note">Citation counts from Google Scholar, November 2026.</p>
+  <section class="chapter wrap" id="publications">
+    <div class="pub-header"><h2>Publications</h2></div>
+    <div class="content">
+      <p class="note">Citation counts from Google Scholar, November 2026.</p>
 
-    <h3>Preprints</h3>
-    <ol class="pubs">
-      <li>
-        <a href="https://arxiv.org/abs/2612.22806">Operator Language Model: A World Model of PDEs with the Precision of Numerical Solvers</a><br>
-        J. D. Toscano, <b>Q. Jiang</b>, G. E. Karniadakis. arXiv:2612.22806, 2026.
-      </li>
-      <li>
-        <a href="https://arxiv.org/abs/2611.08483">SwarmEvolve: Latent Agent Swarms for Evolutionary Discovery and Optimization</a><br>
-        <b>Q. Jiang</b>, G. E. Karniadakis. arXiv:2611.08483, 2026.
-      </li>
-    </ol>
+      <h3>Preprints</h3>
+      <ol class="pubs">
+        <li>
+          <a href="https://arxiv.org/abs/2612.22806">Operator Language Model: A World Model of PDEs with the Precision of Numerical Solvers <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          J. D. Toscano, <b>Q. Jiang</b>, G. E. Karniadakis. arXiv:2612.22806, 2026.
+        </li>
+        <li>
+          <a href="https://arxiv.org/abs/2611.08483">SwarmEvolve: Latent Agent Swarms for Evolutionary Discovery and Optimization <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <b>Q. Jiang</b>, G. E. Karniadakis. arXiv:2611.08483, 2026.
+        </li>
+      </ol>
 
-    <h3>Journal articles</h3>
-    <ol class="pubs">
-      <li>
-        <a href="https://www.nature.com/articles/s44387-026-00102-5">AgenticSciML: Collaborative Multi-Agent Systems for Emergent Discovery in Scientific Machine Learning</a><br>
-        <b>Q. Jiang</b>, G. E. Karniadakis. <i>npj Artificial Intelligence</i>, 2026. Cited by 12.
-      </li>
-      <li>
-        <a href="https://arxiv.org/abs/2411.18733">Complex Valued Deep Operator Network (DeepONet) for Three Dimensional Maxwell&rsquo;s Equations</a><br>
-        <b>Q. Jiang</b>, M. Salvadori, D. Ota, V. Shankar, K. Shukla. <i>Journal of Computational Physics</i>, 2026. Cited by 8.
-      </li>
-      <li>
-        <a href="https://arxiv.org/abs/2502.17764">DeepSeek vs. ChatGPT vs. Claude: A Comparative Study for Scientific Computing and Scientific Machine Learning Tasks</a><br>
-        <b>Q. Jiang</b>, Z. Gao, G. E. Karniadakis. <i>Theoretical and Applied Mechanics Letters</i>, 2025. Cited by 108.
-      </li>
-      <li>
-        Modeling Characteristics of Neuronal Firing in the Thalamocortical Network of Connections in Control and Parkinsonian Primates<br>
-        C. Ferrell, <b>Q. Jiang</b>, M. O. Leu, T. Wichmann, M. Caiola. <i>Journal of Computational Neuroscience</i>, 2025. Cited by 2.
-      </li>
-    </ol>
+      <h3>Journal articles</h3>
+      <ol class="pubs">
+        <li>
+          <a href="https://www.nature.com/articles/s44387-026-00102-5">AgenticSciML: Collaborative Multi-Agent Systems for Emergent Discovery in Scientific Machine Learning <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <b>Q. Jiang</b>, G. E. Karniadakis. <i>npj Artificial Intelligence</i>, 2026. Cited by 12.
+        </li>
+        <li>
+          <a href="https://arxiv.org/abs/2411.18733">Complex Valued Deep Operator Network (DeepONet) for Three Dimensional Maxwell&rsquo;s Equations <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <b>Q. Jiang</b>, M. Salvadori, D. Ota, V. Shankar, K. Shukla. <i>Journal of Computational Physics</i>, 2026. Cited by 8.
+        </li>
+        <li>
+          <a href="https://arxiv.org/abs/2502.17764">DeepSeek vs. ChatGPT vs. Claude: A Comparative Study for Scientific Computing and Scientific Machine Learning Tasks <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <b>Q. Jiang</b>, Z. Gao, G. E. Karniadakis. <i>Theoretical and Applied Mechanics Letters</i>, 2025. Cited by 108.
+        </li>
+        <li>
+          <span class="pub-title">Modeling Characteristics of Neuronal Firing in the Thalamocortical Network of Connections in Control and Parkinsonian Primates</span>
+          C. Ferrell, <b>Q. Jiang</b>, M. O. Leu, T. Wichmann, M. Caiola. <i>Journal of Computational Neuroscience</i>, 2025. Cited by 2.
+        </li>
+      </ol>
 
-    <h3>Conference paper</h3>
-    <ol class="pubs">
-      <li>
-        Private Rooms, Shared Routes: Graph Analysis of 4,898 American Catalog-House Plans, 1907–1960<br>
-        <b>Q. Jiang</b>. Computational Humanities Research Conference (CHR 2027), Manchester, UK, January 2027. Short oral; to appear in the <i>Anthology of Computers and the Humanities</i>.
-      </li>
-    </ol>
+      <h3>Conference paper</h3>
+      <ol class="pubs">
+        <li>
+          <span class="pub-title">Private Rooms, Shared Routes: Graph Analysis of 4,898 American Catalog-House Plans, 1907–1960</span>
+          <b>Q. Jiang</b>. Computational Humanities Research Conference (CHR 2027), Manchester, UK, January 2027. Short oral; to appear in the <i>Anthology of Computers and the Humanities</i>.
+        </li>
+      </ol>
+    </div>
   </section>
 
-  <section id="talks">
-    <h2>Talks</h2>
-    <ul class="dated">
-      <li><span>Nov 2026</span> AgenticSciML: How to Build Collaborative Multi-Agent Systems for Emergent Discovery in Scientific Machine Learning. SIAM MDS26, Salt Lake City, UT.</li>
-      <li><span>Sep 2026</span> Building and Analyzing Collaborative Multi-Agents for Emergent Discovery in Scientific Machine Learning. SciML@ND26, University of Notre Dame, IN.</li>
-      <li><span>May 2026</span> Automated Research in Scientific Computing with LLMs and Collaborative Multi-Agent Systems. ICERM Workshop on Agentic Scientific Computing and SciML, Brown University.</li>
-      <li><span>Jan 2026</span> AgenticSciML: Collaborative Multi-Agent Systems for Emergent Discovery in Scientific ML. Pacific Northwest National Laboratory, invited seminar. <a href="https://vimeo.com/1153027865/9203bd21d8?fl=pl&amp;fe=ti">Recording</a></li>
-      <li><span>Aug 2022</span> Mathematical Modeling of the Onset of Parkinson&rsquo;s Disease in the Primate Brain. Undergraduate Summer Research Symposium, Brown University.</li>
-    </ul>
+  <section class="chapter wrap fold" id="talks">
+    <details>
+      <summary><h2>Talks</h2></summary>
+      <div class="content">
+        <ul class="dated">
+          <li><span>Nov 2026</span> AgenticSciML: How to Build Collaborative Multi-Agent Systems for Emergent Discovery in Scientific Machine Learning. SIAM MDS26, Salt Lake City, UT.</li>
+          <li><span>Sep 2026</span> Building and Analyzing Collaborative Multi-Agents for Emergent Discovery in Scientific Machine Learning. SciML@ND26, University of Notre Dame, IN.</li>
+          <li><span>May 2026</span> Automated Research in Scientific Computing with LLMs and Collaborative Multi-Agent Systems. ICERM Workshop on Agentic Scientific Computing and SciML, Brown University.</li>
+          <li><span>Jan 2026</span> AgenticSciML: Collaborative Multi-Agent Systems for Emergent Discovery in Scientific ML. Pacific Northwest National Laboratory, invited seminar. <a href="https://vimeo.com/1153027865/9203bd21d8?fl=pl&amp;fe=ti">Recording</a></li>
+          <li><span>Aug 2022</span> Mathematical Modeling of the Onset of Parkinson&rsquo;s Disease in the Primate Brain. Undergraduate Summer Research Symposium, Brown University.</li>
+        </ul>
+      </div>
+    </details>
   </section>
 
-  <section id="education">
-    <h2>Education</h2>
-    <ul class="entries">
-      <li>
-        <b>Brown University</b> — PhD in Applied Mathematics, 2024 – May 2029 (expected)<br>
-        Advisor: George Em Karniadakis. Passed qualifying examinations, May 2026.
-      </li>
-      <li>
-        <b>Brown University</b> — MSc in Data-Enabled Computational Engineering and Science, 2024 – 2025
-      </li>
-      <li>
-        <b>Brown University</b> — BSc in Applied Mathematics (Honors) and Art History, 2020 – 2024<br>
-        Honors thesis: parameter identifiability in PDEs from noisy data, using perturbation theory.
-      </li>
-    </ul>
+  <section class="chapter wrap fold" id="education">
+    <details>
+      <summary><h2>Education</h2></summary>
+      <div class="content">
+        <ul class="entries">
+          <li>
+            <b>Brown University</b> — PhD in Applied Mathematics, 2024 – May 2029 (expected)<br>
+            Advisor: George Em Karniadakis. Passed qualifying examinations, May 2026.
+          </li>
+          <li>
+            <b>Brown University</b> — MSc in Data-Enabled Computational Engineering and Science, 2024 – 2025
+          </li>
+          <li>
+            <b>Brown University</b> — BSc in Applied Mathematics (Honors) and Art History, 2020 – 2024<br>
+            Honors thesis: parameter identifiability in PDEs from noisy data, using perturbation theory.
+          </li>
+        </ul>
+      </div>
+    </details>
   </section>
 
-  <section id="experience">
-    <h2>Experience</h2>
-    <ul class="entries">
-      <li>
-        <b>Graduate Research Assistant, CRUNCH Group, Brown</b> — Sep 2024 – present<br>
-        Agentic AI for science (DARPA-funded); neural surrogates for semiconductor physics with First Solar, 1000&times; speed-up over numerical PDE solvers; data-efficient SciML for Maxwell&rsquo;s equations with HyPerComp.
-      </li>
-      <li>
-        <b>Developer Relations Engineer, Contextual AI</b> — Jun – Aug 2025<br>
-        Built the first instruction-following MCP search system over 6,000+ servers, beating ChatGPT-4o on complex tool-selection queries; launched the open-source MCP Reranker.
-      </li>
-      <li>
-        <b>NSF REU Researcher, Cornell University</b> — Jun – Jul 2023<br>
-        Wave equations, edge detection, neural networks, and operator learning. Mentor: Alex Townsend.
-      </li>
-      <li>
-        <b>NSF REU Researcher, Emory University</b> — Jun – Jul 2022<br>
-        Computational neuroscience; dynamical system model of parkinsonian firing patterns. Mentors: Mike Caiola and Thomas Wichmann.
-      </li>
-    </ul>
+  <section class="chapter wrap fold" id="experience">
+    <details>
+      <summary><h2>Experience</h2></summary>
+      <div class="content">
+        <ul class="entries">
+          <li>
+            <b>Graduate Research Assistant, CRUNCH Group, Brown</b> — Sep 2024 – present<br>
+            Agentic AI for science (DARPA-funded); neural surrogates for semiconductor physics with First Solar, 1000&times; speed-up over numerical PDE solvers; data-efficient SciML for Maxwell&rsquo;s equations with HyPerComp.
+          </li>
+          <li>
+            <b>Developer Relations Engineer, Contextual AI</b> — Jun – Aug 2025<br>
+            Built the first instruction-following MCP search system over 6,000+ servers, beating ChatGPT-4o on complex tool-selection queries; launched the open-source MCP Reranker.
+          </li>
+          <li>
+            <b>NSF REU Researcher, Cornell University</b> — Jun – Jul 2023<br>
+            Wave equations, edge detection, neural networks, and operator learning. Mentor: Alex Townsend.
+          </li>
+          <li>
+            <b>NSF REU Researcher, Emory University</b> — Jun – Jul 2022<br>
+            Computational neuroscience; dynamical system model of parkinsonian firing patterns. Mentors: Mike Caiola and Thomas Wichmann.
+          </li>
+        </ul>
 
-    <h3>Teaching</h3>
-    <p>Teaching Assistant, Brown University: APMA 1170 Introduction to Computational Linear Algebra (Fall 2026); APMA 2070 Deep Learning for Scientists and Engineers (Spring 2026); APMA 1941 Asymptotic Methods in Differential Equations (Spring 2024); APMA 0360 Applied Partial Differential Equations (Fall 2023); MATH 1110 Ordinary Differential Equations / Dynamical Systems (Fall 2022–23).</p>
+        <div class="entry">
+          <h3>Teaching</h3>
+          <p>Teaching Assistant, Brown University: APMA 1170 Introduction to Computational Linear Algebra (Fall 2026); APMA 2070 Deep Learning for Scientists and Engineers (Spring 2026); APMA 1941 Asymptotic Methods in Differential Equations (Spring 2024); APMA 0360 Applied Partial Differential Equations (Fall 2023); MATH 1110 Ordinary Differential Equations / Dynamical Systems (Fall 2022–23).</p>
+        </div>
 
-    <h3>Peer review</h3>
-    <p><i>Journal of Computational Physics</i> (2025–26, 2 reviews); <i>Archives of Computational Methods in Engineering</i> (2026); <i>Advances in Continuous and Discrete Models</i> (2025).</p>
+        <div class="entry">
+          <h3>Peer review</h3>
+          <p><i>Journal of Computational Physics</i> (2025–26, 2 reviews); <i>Archives of Computational Methods in Engineering</i> (2026); <i>Advances in Continuous and Discrete Models</i> (2025).</p>
+        </div>
 
-    <h3>Honors &amp; awards</h3>
-    <p>Jerome L. Stein Memorial Award of Excellence, Brown (2024); Undergraduate Honors in Applied Mathematics, Brown (2024); NSF REU, Cornell (2023) and Emory (2022).</p>
+        <div class="entry">
+          <h3>Honors &amp; awards</h3>
+          <p>Jerome L. Stein Memorial Award of Excellence, Brown (2024); Undergraduate Honors in Applied Mathematics, Brown (2024); NSF REU, Cornell (2023) and Emory (2022).</p>
+        </div>
 
-    <h3>Competitions</h3>
-    <p>Kaggle Silver Medal, RSNA Knee Abnormality Detection, <b>83/6,299</b> (2026); Kaggle Silver Medal, Kaggriculture, <b>175/10,148</b> (2026).</p>
+        <div class="entry">
+          <h3>Competitions</h3>
+          <p>Kaggle Silver Medal, RSNA Knee Abnormality Detection, <b>83/6,299</b> (2026); Kaggle Silver Medal, Kaggriculture, <b>175/10,148</b> (2026).</p>
+        </div>
+      </div>
+    </details>
   </section>
 
-  <section id="writing">
-    <h2>Writing</h2>
-    <ul class="dated">
-      <li><span>2025</span> <a href="https://contextual.ai/blog/context-engineering-for-your-mcp-client">Context Engineering for Your MCP Client</a>, Contextual AI Blog.</li>
-      <li><span>—</span> <a href="https://medium.com/@qile.jiang">Medium</a> — occasional notes on SciML and AI agents.</li>
-    </ul>
-    <p>Programming: Python, MATLAB, Julia, R, Java, SQL, LaTeX. Languages: English (fluent), Mandarin Chinese (native).</p>
+  <section class="chapter wrap fold" id="writing">
+    <details>
+      <summary><h2>Writing</h2></summary>
+      <div class="content">
+        <ul class="dated">
+          <li><span>2025</span> <a href="https://contextual.ai/blog/context-engineering-for-your-mcp-client">Context Engineering for Your MCP Client</a>, Contextual AI Blog.</li>
+          <li><span>—</span> <a href="https://medium.com/@qile.jiang">Medium</a> — occasional notes on SciML and AI agents.</li>
+        </ul>
+        <p class="entry">Programming: Python, MATLAB, Julia, R, Java, SQL, LaTeX. Languages: English (fluent), Mandarin Chinese (native).</p>
+      </div>
+    </details>
   </section>
 
   <section id="connect">
-    <h2>Connect</h2>
-    <p class="links">
-      <a href="https://www.linkedin.com/in/qile-jiang-42390621a/">LinkedIn</a>
-      <a href="https://github.com/Qile-J">GitHub</a>
-      <a href="https://x.com/qileHQ">X</a>
-      <a href="https://scholar.google.com/citations?user=zd8AXxQAAAAJ&amp;hl=en">Google Scholar</a>
-      <a href="https://medium.com/@qile.jiang">Medium</a>
-      <a href="https://www.reddit.com/user/QileHQ/">Reddit</a>
-      <a href="https://appliedmath.brown.edu/people/qile-jiang">Brown</a>
-    </p>
+    <div class="wrap">
+      <h2>Connect</h2>
+      <div class="profiles">
+        <article>
+          <h3><svg aria-hidden="true"><use href="#linkedin"/></svg> LinkedIn</h3>
+          <a class="profile" href="https://www.linkedin.com/in/qile-jiang-42390621a/">
+            <span><strong>Qile Jiang</strong>PhD Candidate in Applied Mathematics, Brown University</span>
+          </a>
+          <a class="external" href="https://www.linkedin.com/in/qile-jiang-42390621a/recent-activity/all/">Recent activity <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </article>
+        <article>
+          <h3><svg aria-hidden="true"><use href="#x"/></svg> X</h3>
+          <a class="profile" href="https://x.com/qileHQ">
+            <span><strong>Qile Jiang</strong>@qileHQ</span>
+          </a>
+          <a class="external" href="https://x.com/qileHQ">View posts on X <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <div id="timeline"></div>
+        </article>
+      </div>
+      <p class="links">
+        <a href="https://github.com/Qile-J">GitHub</a>
+        <a href="https://scholar.google.com/citations?user=zd8AXxQAAAAJ&amp;hl=en">Google Scholar</a>
+        <a href="https://medium.com/@qile.jiang">Medium</a>
+        <a href="https://www.reddit.com/user/QileHQ/">Reddit</a>
+        <a href="https://appliedmath.brown.edu/people/qile-jiang">Brown</a>
+      </p>
+    </div>
   </section>
-
 </main>
 
-<footer>
+<footer class="wrap">
   <p>&copy; 2026 Qile Jiang &middot; Providence, RI &middot; Last updated November 2026</p>
+  <a href="#" aria-label="Back to top"><svg aria-hidden="true"><use href="#arrow"/></svg></a>
 </footer>
 
 </body>
