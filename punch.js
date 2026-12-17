@@ -44,22 +44,58 @@
     ], {duration: 345, easing: 'ease-out'});
   }
 
-  function scatter(node, angle, distance) {
-    const x = Math.cos(angle)*distance;
-    const y = Math.sin(angle)*distance;
-    const spin = 110*(Math.random()-.5);
-    const animation = node.animate([
-      {transform: 'none', opacity: 1},
-      {transform: 'translate('+x+'px,'+y+'px) rotate('+spin+'deg)', opacity: 1, offset: .52},
-      {transform: 'translate('+x*1.3+'px,'+(y+75)+'px) rotate('+spin*2+'deg) scale(.45)', opacity: 0}
-    ], {duration: 440+Math.random()*220, easing: 'cubic-bezier(.18,.55,.28,1)'});
-    animation.onfinish = () => node.remove();
+  // A short ballistic flight, then pull the record back into place.
+  const duration = 760;
+  function launch(piece, dx, dy, strength, restore) {
+    const speed = (300 + 140 * Math.random()) * strength;
+    const spin = (Math.random() - .5) * 400 * strength;
+    const frames = [];
+    const flight = restore ? 280 : 480;
+    for (let ms = 0; ms <= flight; ms += 40) {
+      const t = ms / 1000;
+      const x = dx * speed * t;
+      const y = dy * speed * t + .5 * 1250 * strength * t*t;
+      frames.push({
+        transform: `translate(${x}px, ${y}px) rotate(${spin*t}deg)`,
+        offset: ms / (restore ? duration : flight),
+        opacity: restore ? 1 : 1 - (ms/flight)**2
+      });
+    }
+    if (restore) {
+      frames.at(-1).easing = 'cubic-bezier(.25,0,.2,1.15)';
+      frames.push({transform: 'none'});
+    }
+    piece.animate(frames, {duration: restore ? duration : flight, fill: 'forwards'});
   }
 
-  // Split an entire record along shared cuts, so the title, byline and
-  // metadata break together. The real record stays in the document flow.
-  function breakRecord(record, x, y) {
+  // Intersect rays from the hit with the four sides of the entry. Include
+  // every corner so the shards tile the whole rectangle, even for edge hits.
+  function fracture(width, height, x, y) {
+    const angles = Array.from({length: 10}, (_, i) => (i + Math.random()*.65) * Math.PI/5);
+    for (const u of [0, width]) {
+      for (const v of [0, height]) {
+        angles.push((Math.atan2(v-y, u-x) + 2*Math.PI) % (2*Math.PI));
+      }
+    }
+    const center = [x,y];
+    return angles.sort((a,b) => a-b).map(angle => {
+      const dx = Math.cos(angle), dy = Math.sin(angle);
+      const toSide = dx ? (dx > 0 ? width-x : -x) / dx : Infinity;
+      const toEnd = dy ? (dy > 0 ? height-y : -y) / dy : Infinity;
+      const distance = Math.min(toSide, toEnd);
+      const point = r => [x + dx*r, y + dy*r];
+      const inner = Math.min(distance*.56, 30 + Math.random()*42);
+      const middle = 105 + Math.random()*72;
+      const edge = point(distance);
+      return [center, point(inner), middle < distance ? point(middle) : edge, edge];
+    });
+  }
+
+  function breakRecord(record, clientX, clientY) {
     const rect = record.getBoundingClientRect();
+    const x = Math.max(.1, Math.min(rect.width-.1, clientX - rect.left));
+    const y = Math.max(.1, Math.min(rect.height-.1, clientY - rect.top));
+    const rays = fracture(rect.width, rect.height, x, y);
     const layer = document.createElement('div');
     layer.className = 'fragments ' + (record.closest('.fold') ? 'fold ' : '') + record.parentElement.className;
     layer.inert = true;
@@ -68,32 +104,24 @@
       top: rect.y+'px', left: rect.x+'px', width: rect.width+'px', height: rect.height+'px',
       border: 'none'
     });
-    const columns = Math.max(3, Math.min(8, Math.ceil(rect.width/140)));
-    const edges = Array.from({length: 3}, (_, row) => Array.from({length: columns+1}, (_, col) => [
-      col * rect.width/columns + (col && col < columns ? Math.random()*66-33 : 0),
-      row * rect.height/2 + (row === 1 ? (Math.random()-.5)*rect.height*.5 : 0)
-    ]));
-    const duration = 720;
-    for (let i = 0; i < columns; i++) {
-      for (let j = 0; j < 2; j++) {
-        const corners = [edges[j][i], edges[j][i+1], edges[j+1][i+1], edges[j+1][i]];
+    rays.forEach((ray, i) => {
+      const next = rays[(i+1) % rays.length];
+      for (let j = 0; j < ray.length-1; j++) {
+        // Short rays end at the edge sooner. Keep only distinct vertices.
+        const corners = [...new Set([ray[j], ray[j+1], next[j+1], next[j]])];
+        if (corners.length < 3) continue;
+        const cx = corners.reduce((sum, p) => sum+p[0], 0) / corners.length;
+        const cy = corners.reduce((sum, p) => sum+p[1], 0) / corners.length;
+        const distance = Math.hypot(cx-x, cy-y);
         const piece = record.cloneNode(true);
-        const cx = (i+.5)*rect.width/columns;
-        const cy = (j+.5)*rect.height/2;
-        const dx = (rect.x+cx-x)*.22;
-        const dy = (rect.y+cy-y)*.38 + (j ? 1 : -1)*(32+Math.random()*43);
-        const turn = (Math.random()-.5)*40;
         piece.style.clipPath = 'polygon('+corners.map(([a,b]) => a+'px '+b+'px').join(',')+')';
         piece.style.transformOrigin = cx+'px '+cy+'px';
         layer.append(piece);
-        piece.animate([
-          {transform:'none'},
-          {transform:'translate('+dx+'px,'+dy+'px) rotate('+turn+'deg)', offset:.36},
-          {transform:'translateY(4px) rotate(1deg)', offset:.88},
-          {transform:'none'}
-        ], {duration, easing:'ease-in-out'});
+        // Attenuate the impulse so the smallest pieces near the fist fly fastest.
+        const strength = 1 / (1 + (distance/80)**2);
+        launch(piece, (cx-x)/distance, (cy-y)/distance, strength, true);
       }
-    }
+    });
     document.body.append(layer);
     const hideRecord = record.animate([{opacity:0}, {opacity:0}], duration);
     hideRecord.onfinish = () => layer.remove();
@@ -102,7 +130,7 @@
   function smash(event) {
     const x = event.clientX, y = event.clientY;
     const record = event.target.closest('main li, .entry');
-    if (record) breakRecord(record, x, y);
+    if (record) return breakRecord(record, x, y);
     const target = event.target.closest('a,button,summary,h1,h2,h3,p,strong,canvas');
     const burst = document.createElement('div');
     burst.className = 'impact';
@@ -127,7 +155,7 @@
       {duration: 450, fill:'forwards'});
 
     // Clip real copies of the struck text, icon, or photo into shards.
-    const source = !record && (target || event.target.closest('.field')?.querySelector('.portrait'));
+    const source = target || event.target.closest('.field')?.querySelector('.portrait');
     let copy;
     if (source) {
       const box = source.getBoundingClientRect();
@@ -142,7 +170,6 @@
         position: 'absolute', margin: 0, left: (90+box.x-x)+'px', top: (90+box.y-y)+'px',
         width: box.width+'px', height: box.height+'px', transform: 'none', animation: 'none'
       });
-      if (target) target.animate([{opacity:1}, {opacity:.05,offset:.16}, {opacity:.1,offset:.45}, {opacity:1}], 470);
     }
     for (let i = 0; i < count; i++) {
       const shard = document.createElement('div');
@@ -151,9 +178,11 @@
       shard.style.clipPath = 'polygon(90px 90px,'+(ax+90)+'px '+(ay+90)+'px,'+(bx+90)+'px '+(by+90)+'px)';
       if (copy && i%3) shard.append(copy.cloneNode(true));
       burst.append(shard);
-      scatter(shard, Math.atan2(ay+by,ax+bx), 44+Math.random()*88);
+      const radius = Math.hypot(ax+bx, ay+by);
+      shard.style.transformOrigin = (90+(ax+bx)/3)+'px '+(90+(ay+by)/3)+'px';
+      launch(shard, (ax+bx)/radius, (ay+by)/radius, 1, false);
     }
-    setTimeout(() => burst.remove(), 740);
+    setTimeout(() => burst.remove(), duration);
   }
 
   document.addEventListener('pointerdown', event => {
