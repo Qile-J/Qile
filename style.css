@@ -234,7 +234,7 @@ nav a { animation: enter .4s ease backwards; }
   animation: enter .48s ease;
 }
 .news span { display: block; margin-bottom: 18px; color: var(--ink); font-size: .59em; letter-spacing: 0; }
-.news a, .dated a { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .16em; }
+.news a, .dated a, .fold p a { text-decoration: underline; text-decoration-thickness: .05em; text-underline-offset: .16em; }
 .news-controls { grid-area: controls; display: flex; gap: 24px; align-items: center; font-variant-numeric: tabular-nums; }
 .news-controls button, footer a {
   width: 54px;
@@ -299,6 +299,7 @@ details:not([open]) summary::after { transform: rotate(90deg); }
 .dated span { display: block; color: var(--ink); }
 .entries b { font-weight: 780; color: var(--ink); }
 .fold h3 { margin-bottom: 14px; }
+.fold p a { white-space: nowrap; }
 .entry { margin-top: 38px; }
 
 #connect { padding: clamp(65px,9vw,166px) 0; background: var(--pop); }
